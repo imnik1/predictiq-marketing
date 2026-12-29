@@ -1,0 +1,14 @@
+# PredictIQ Marketing — Engineering & Analytics Decision Log
+
+This log documents **why** key choices were made (and what alternatives were intentionally rejected).
+
+| # | Decision | Alternative Considered | Rationale |
+|---|---|---|---|
+| 1 | **Zero-dependency Python 3.12 + SQLite 3.45 + Pydantic v2 core** | Heavy distributed stack (Spark/Airflow) or PyPI-only packages | Runs cleanly anywhere (including offline/air-gapped VMs and low-RAM containers) in <60 seconds. Optional upgrade path to DuckDB, LightGBM, PyMC-Marketing, and Streamlit is documented in `requirements-ml-upgrade.txt`. |
+| 2 | **Hybrid subscription simulator (5 relational tables)** | Static flat CSV (`IBM Telco Churn`) | Real marketing teams need *timestamps* to compute recency, inter-purchase cycles, replenishment windows, and point-in-time snapshots. IBM Telco lacks dates entirely. |
+| 3 | **Strict point-in-time snapshot walls (`T0`) + temporal split** | Random 80/20 train/test split | Random splits leak future behaviour into past features and inflate metrics unrealistically. Rolling snapshots (`Feb–Jun` train → `Aug` val → `Oct` test → `Dec` score) mimic Monday-morning production. |
+| 4 | **Class weights + Platt calibration (NO pre-split SMOTE)** | SMOTE oversampling before splitting | Recent benchmark auditing (`arXiv:2610.00118v1`, 2026) showed pre-split SMOTE inflates churn F1 by +13.1 pp via test-set neighbor interpolation. Class weights + calibration keep probabilities honest for `P(churn) × CLV` decisions. |
+| 5 | **Separate contractual churn (60d cancel) vs. non-contractual lapse (90d silent)** | Single binary `churn` label for everyone | A 90-day silent subscriber on a 90-day plan is **not** churned; a cancelled subscriber is **already** churned; a one-off buyer silent 90 days might simply be between orders. Conflating these wastes retention budget. |
+| 6 | **Drop collinear features from churn driver attributions** | Feed all 39 engineered features directly | Feature audit flagged `monetary_net_total` vs `gross_margin_total` (`r = 0.9998`), `tenure_days` vs `completed_renewals` (`r = 0.9496`), and `promo_order_share` vs `avg_discount_pct` (`r = 0.9666`). Dropping duplicates keeps signed driver explanations trustworthy. |
+| 7 | **Split CLV: sBG (contractual) + BG/NBD & Gamma-Gamma (non-contractual)** | Single regression on past revenue | Subscriptions and voluntary add-ons obey completely different retention math (Fader & Hardie 2007 vs. Fader, Hardie & Lee 2005). Using **gross margin** (not gross revenue) prevents rewarding unprofitable discount hunters. |
+| 8 | **Rules-over-predictions engine (P0–P6) + 10% random holdout** | Reinforcement learning / contextual bandit | Without historical randomized ad-click logs, bandits hallucinate optimal offers. Transparent priority rules with margin guardrails and a built-in 10% control group earn marketer trust on Day 1 and collect real uplift data for Phase 2. |

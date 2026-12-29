@@ -1,0 +1,45 @@
+name: PredictIQ Marketing Pipeline
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/**"
+      - "configs/**"
+      - "tests/**"
+      - ".github/workflows/pipeline.yml"
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday 06:00 UTC (11:30 AM IST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install minimal dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run full 6-step PredictIQ pipeline
+        run: python3 -m src.run_pipeline
+
+      - name: Run automated leakage & business-rule tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Upload refreshed reports & CRM action queue
+        uses: actions/upload-artifact@v4
+        with:
+          name: predictiq-reports
+          path: reports/
+          retention-days: 30

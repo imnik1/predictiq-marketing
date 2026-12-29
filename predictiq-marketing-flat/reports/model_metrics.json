@@ -1,0 +1,380 @@
+{
+  "segmentation": {
+    "chosen_k": 5,
+    "silhouette_by_k": {
+      "4": 0.4659,
+      "5": 0.4143,
+      "6": 0.3879
+    },
+    "kmeans_silhouette": 0.4143,
+    "rfm_rule_baseline_silhouette": 0.3062,
+    "features_used": [
+      "recency_days",
+      "frequency_180d",
+      "gross_margin_total",
+      "promo_order_share",
+      "is_active_subscriber",
+      "skincare_orders"
+    ],
+    "segment_profiles": [
+      {
+        "cluster": 4,
+        "count": 2329,
+        "avg_recency": 19.9,
+        "avg_freq_180d": 5.75,
+        "avg_margin": 449.8,
+        "avg_promo_share": 0.055,
+        "active_sub_rate": 1.0,
+        "avg_skincare_orders": 2.6,
+        "segment_name": "Loyal Monthly Regulars"
+      },
+      {
+        "cluster": 0,
+        "count": 1501,
+        "avg_recency": 92.4,
+        "avg_freq_180d": 2.69,
+        "avg_margin": 281.48,
+        "avg_promo_share": 0.081,
+        "active_sub_rate": 0.0,
+        "avg_skincare_orders": 6.01,
+        "segment_name": "Skincare Replenishers"
+      },
+      {
+        "cluster": 2,
+        "count": 4027,
+        "avg_recency": 403.2,
+        "avg_freq_180d": 0.16,
+        "avg_margin": 76.79,
+        "avg_promo_share": 0.025,
+        "active_sub_rate": 0.0,
+        "avg_skincare_orders": 0.63,
+        "segment_name": "One-Time / Dormant"
+      },
+      {
+        "cluster": 1,
+        "count": 1217,
+        "avg_recency": 315.9,
+        "avg_freq_180d": 0.35,
+        "avg_margin": 50.49,
+        "avg_promo_share": 0.875,
+        "active_sub_rate": 0.0,
+        "avg_skincare_orders": 1.26,
+        "segment_name": "Emerging / Swing Buyers"
+      },
+      {
+        "cluster": 3,
+        "count": 901,
+        "avg_recency": 386.1,
+        "avg_freq_180d": 0.18,
+        "avg_margin": 40.63,
+        "avg_promo_share": 0.911,
+        "active_sub_rate": 0.0,
+        "avg_skincare_orders": 0.0,
+        "segment_name": "Discount-Only Buyers"
+      }
+    ]
+  },
+  "purchase_behaviour": {
+    "cycle_timing": {
+      "test_samples": 1615,
+      "eb_smoothed_mae_days": 30.73,
+      "global_45d_baseline_mae_days": 30.79,
+      "eb_within_14d_rate": 0.5139,
+      "baseline_within_14d_rate": 0.5251
+    },
+    "category_propensity": {
+      "skincare_serum": {
+        "base_rate": 0.1647,
+        "roc_auc": 0.8991,
+        "pr_auc": 0.6074
+      },
+      "skincare_cleanser": {
+        "base_rate": 0.1373,
+        "roc_auc": 0.9309,
+        "pr_auc": 0.6872
+      },
+      "moisturizer": {
+        "base_rate": 0.1289,
+        "roc_auc": 0.8659,
+        "pr_auc": 0.4014
+      },
+      "supplement": {
+        "base_rate": 0.0147,
+        "roc_auc": 0.7668,
+        "pr_auc": 0.039
+      },
+      "gift_set": {
+        "base_rate": 0.037,
+        "roc_auc": 0.7869,
+        "pr_auc": 0.1054
+      }
+    },
+    "hit_rate_at_2": 0.8562
+  },
+  "clv": {
+    "sbg_params": {
+      "alpha": 0.3648,
+      "beta": 1.2563
+    },
+    "sbg_12_cycle_survival": [
+      0.775,
+      0.6671,
+      0.5999,
+      0.5525,
+      0.5167,
+      0.4882,
+      0.4648,
+      0.4452,
+      0.4283,
+      0.4136,
+      0.4006,
+      0.389
+    ],
+    "bgnbd_params": {
+      "r": 0.6131,
+      "alpha": 13.7347,
+      "a": 0.5425,
+      "b": 4.841
+    },
+    "gamma_gamma_freq_value_spearman": 0.1813,
+    "global_manual_margin_aov": 31.52,
+    "holdout_nonsub_spearman_rho": 0.5184,
+    "holdout_decile_lift": [
+      {
+        "decile": "D1",
+        "actual_avg_holdout_rev": 53.95,
+        "lift_vs_avg": 4.03
+      },
+      {
+        "decile": "D2",
+        "actual_avg_holdout_rev": 32.92,
+        "lift_vs_avg": 2.46
+      },
+      {
+        "decile": "D3",
+        "actual_avg_holdout_rev": 18.14,
+        "lift_vs_avg": 1.36
+      },
+      {
+        "decile": "D4",
+        "actual_avg_holdout_rev": 9.78,
+        "lift_vs_avg": 0.73
+      },
+      {
+        "decile": "D5",
+        "actual_avg_holdout_rev": 7.94,
+        "lift_vs_avg": 0.59
+      },
+      {
+        "decile": "D6",
+        "actual_avg_holdout_rev": 5.17,
+        "lift_vs_avg": 0.39
+      },
+      {
+        "decile": "D7",
+        "actual_avg_holdout_rev": 2.8,
+        "lift_vs_avg": 0.21
+      },
+      {
+        "decile": "D8",
+        "actual_avg_holdout_rev": 1.73,
+        "lift_vs_avg": 0.13
+      },
+      {
+        "decile": "D9",
+        "actual_avg_holdout_rev": 1.05,
+        "lift_vs_avg": 0.08
+      },
+      {
+        "decile": "D10",
+        "actual_avg_holdout_rev": 0.34,
+        "lift_vs_avg": 0.03
+      }
+    ],
+    "total_predicted_12m_margin_clv": 838329.23,
+    "avg_predicted_12m_margin_clv": 84.04
+  },
+  "churn": {
+    "contractual_60d": {
+      "test_subscribers": 2469,
+      "test_churn_rate": 0.0559,
+      "naive_all_zero_accuracy": 0.9441,
+      "recency_baseline_roc_auc": 0.5119,
+      "logreg_unweighted_roc_auc": 0.6935,
+      "logreg_unweighted_pr_auc": 0.1548,
+      "calibrated_balanced_roc_auc": 0.6908,
+      "calibrated_balanced_pr_auc": 0.1539,
+      "brier_score_raw_balanced": 0.1532,
+      "brier_score_calibrated": 0.0508,
+      "precision_at_top_10pct": 0.1423,
+      "recall_at_top_10pct": 0.2536,
+      "precision_at_top_20pct": 0.1217,
+      "recall_at_top_20pct": 0.4348,
+      "calibration_curve": [
+        {
+          "mean_pred": 0.0085,
+          "mean_actual": 0.0227,
+          "count": 308
+        },
+        {
+          "mean_pred": 0.0168,
+          "mean_actual": 0.0227,
+          "count": 309
+        },
+        {
+          "mean_pred": 0.0249,
+          "mean_actual": 0.0292,
+          "count": 308
+        },
+        {
+          "mean_pred": 0.0354,
+          "mean_actual": 0.0421,
+          "count": 309
+        },
+        {
+          "mean_pred": 0.0497,
+          "mean_actual": 0.0388,
+          "count": 309
+        },
+        {
+          "mean_pred": 0.0693,
+          "mean_actual": 0.0584,
+          "count": 308
+        },
+        {
+          "mean_pred": 0.0978,
+          "mean_actual": 0.0971,
+          "count": 309
+        },
+        {
+          "mean_pred": 0.1734,
+          "mean_actual": 0.1359,
+          "count": 309
+        }
+      ],
+      "global_feature_importance": [
+        {
+          "feature": "email_opens_30d",
+          "label": "Email opens (30d)",
+          "mean_abs_logit": 0.6126,
+          "weight": -0.7238
+        },
+        {
+          "feature": "tenure_days",
+          "label": "Subscription tenure",
+          "mean_abs_logit": 0.4363,
+          "weight": -0.3635
+        },
+        {
+          "feature": "web_visits_30d",
+          "label": "Web visits (30d)",
+          "mean_abs_logit": 0.309,
+          "weight": -0.352
+        },
+        {
+          "feature": "ever_paused_flag",
+          "label": "Ever paused subscription",
+          "mean_abs_logit": 0.2671,
+          "weight": -0.3345
+        },
+        {
+          "feature": "addon_order_ratio",
+          "label": "Add-on purchase ratio",
+          "mean_abs_logit": 0.1705,
+          "weight": -0.2237
+        },
+        {
+          "feature": "billing_cadence_days",
+          "label": "Billing cycle length",
+          "mean_abs_logit": 0.1591,
+          "weight": -0.1844
+        },
+        {
+          "feature": "email_open_trend",
+          "label": "Email engagement trend",
+          "mean_abs_logit": 0.1147,
+          "weight": 0.1502
+        },
+        {
+          "feature": "failed_payment_count_90d",
+          "label": "Failed payments (90d)",
+          "mean_abs_logit": 0.063,
+          "weight": 0.1397
+        },
+        {
+          "feature": "support_tickets_30d",
+          "label": "Support tickets (30d)",
+          "mean_abs_logit": 0.0429,
+          "weight": 0.1186
+        },
+        {
+          "feature": "manual_frequency_all",
+          "label": "Add-on order count",
+          "mean_abs_logit": 0.0353,
+          "weight": 0.0363
+        }
+      ],
+      "note": "No SMOTE applied (avoids pre-split interpolation leakage); class weights + Platt calibration used."
+    },
+    "non_contractual_90d_lapse": {
+      "test_non_subscribers": 7506,
+      "test_lapse_rate": 0.8586,
+      "roc_auc": 0.8973,
+      "pr_auc": 0.9771,
+      "brier_score": 0.0697
+    }
+  },
+  "repeat_purchase": {
+    "test_repeat_rate_60d": 0.2032,
+    "bgnbd_baseline_roc_auc": 0.8709,
+    "bgnbd_baseline_brier": 0.1152,
+    "ml_roc_auc": 0.8754,
+    "ml_pr_auc": 0.6694,
+    "ml_brier_score": 0.1048,
+    "ml_log_loss": 0.3443,
+    "calibration_curve": [
+      {
+        "mean_pred": 0.0011,
+        "mean_actual": 0.0104,
+        "count": 1246
+      },
+      {
+        "mean_pred": 0.0039,
+        "mean_actual": 0.016,
+        "count": 1247
+      },
+      {
+        "mean_pred": 0.0115,
+        "mean_actual": 0.0449,
+        "count": 1247
+      },
+      {
+        "mean_pred": 0.031,
+        "mean_actual": 0.0626,
+        "count": 1247
+      },
+      {
+        "mean_pred": 0.0828,
+        "mean_actual": 0.0978,
+        "count": 1247
+      },
+      {
+        "mean_pred": 0.2102,
+        "mean_actual": 0.2606,
+        "count": 1247
+      },
+      {
+        "mean_pred": 0.3675,
+        "mean_actual": 0.4106,
+        "count": 1247
+      },
+      {
+        "mean_pred": 0.7177,
+        "mean_actual": 0.7225,
+        "count": 1247
+      }
+    ]
+  },
+  "scored_count": 9975,
+  "train_churn_mean_pred": 0.0595
+}

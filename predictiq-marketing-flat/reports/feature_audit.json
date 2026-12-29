@@ -1,0 +1,36 @@
+{
+  "counts": {
+    "train": 41673,
+    "val": 9975,
+    "test": 9975,
+    "score": 9975
+  },
+  "collinear_pairs_ge_090": [
+    {
+      "col_a": "frequency_all",
+      "col_b": "monetary_net_total",
+      "pearson_r": 0.9776
+    },
+    {
+      "col_a": "frequency_all",
+      "col_b": "gross_margin_total",
+      "pearson_r": 0.978
+    },
+    {
+      "col_a": "monetary_net_total",
+      "col_b": "gross_margin_total",
+      "pearson_r": 0.9998
+    },
+    {
+      "col_a": "tenure_days",
+      "col_b": "completed_renewals",
+      "pearson_r": 0.9496
+    },
+    {
+      "col_a": "promo_order_share",
+      "col_b": "avg_discount_pct",
+      "pearson_r": 0.9666
+    }
+  ],
+  "feature_count": 39
+}
