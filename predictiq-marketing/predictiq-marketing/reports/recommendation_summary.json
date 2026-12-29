@@ -1,0 +1,116 @@
+{
+  "clv_p60_threshold": 28.68,
+  "clv_p80_threshold": 215.19,
+  "total_customers": 9975,
+  "total_expected_incremental_margin_usd": 27221.23,
+  "total_estimated_contact_cost_usd": 2755.65,
+  "priority_breakdown": [
+    {
+      "priority": "P0_HOLDOUT_CONTROL",
+      "customers": 851,
+      "expected_lift_usd": 0.0,
+      "contact_cost_usd": 0.0
+    },
+    {
+      "priority": "P0_SUPPRESSED_OPTOUT",
+      "customers": 797,
+      "expected_lift_usd": 0.0,
+      "contact_cost_usd": 0.0
+    },
+    {
+      "priority": "P0_SUPPRESSED_RECENT",
+      "customers": 310,
+      "expected_lift_usd": 0.0,
+      "contact_cost_usd": 0.0
+    },
+    {
+      "priority": "P1_PAYMENT_RECOVERY",
+      "customers": 131,
+      "expected_lift_usd": 17882.33,
+      "contact_cost_usd": 58.95
+    },
+    {
+      "priority": "P2_CHURN_SAVE_HIGH_CLV",
+      "customers": 6,
+      "expected_lift_usd": 4.61,
+      "contact_cost_usd": 0.9
+    },
+    {
+      "priority": "P3_REPLENISH_SUB_CROSSSELL",
+      "customers": 58,
+      "expected_lift_usd": 137.46,
+      "contact_cost_usd": 8.7
+    },
+    {
+      "priority": "P3_SKINCARE_REPLENISHMENT",
+      "customers": 240,
+      "expected_lift_usd": 999.9,
+      "contact_cost_usd": 75.3
+    },
+    {
+      "priority": "P4_SUNSET_LOW_CLV",
+      "customers": 151,
+      "expected_lift_usd": 0.0,
+      "contact_cost_usd": 0.0
+    },
+    {
+      "priority": "P4_WINBACK_90D_HIGH_CLV",
+      "customers": 5055,
+      "expected_lift_usd": 5643.46,
+      "contact_cost_usd": 2274.75
+    },
+    {
+      "priority": "P4_WINBACK_90D_MID_CLV",
+      "customers": 65,
+      "expected_lift_usd": 46.42,
+      "contact_cost_usd": 9.75
+    },
+    {
+      "priority": "P5_VIP_CROSSSELL_LOYALTY",
+      "customers": 635,
+      "expected_lift_usd": 1733.55,
+      "contact_cost_usd": 95.25
+    },
+    {
+      "priority": "P6_PROMO_WINDOW_ONLY",
+      "customers": 129,
+      "expected_lift_usd": 0.0,
+      "contact_cost_usd": 0.0
+    },
+    {
+      "priority": "P6_STANDARD_NURTURE",
+      "customers": 1547,
+      "expected_lift_usd": 773.5,
+      "contact_cost_usd": 232.05
+    }
+  ],
+  "case_counts": {
+    "margin_guardrail": 129,
+    "case2_90d_silent": 5120,
+    "suppression": 1107,
+    "ab_holdout": 851,
+    "nurture": 1547,
+    "vip_growth": 635,
+    "case2_90d_silent_sunset": 151,
+    "involuntary_churn": 131,
+    "case1_skincare_45d": 240,
+    "case1_skincare_45d_sub": 58,
+    "case2_90d_silent_sub": 6
+  },
+  "copurchase_affinity": {
+    "P002": {
+      "product_id": "P005",
+      "sku_name": "Daily Mineral SPF 40 Fluid",
+      "confidence": 0.204,
+      "lift": 2.7,
+      "co_orders": 706
+    },
+    "P005": {
+      "product_id": "P002",
+      "sku_name": "Hyaluronic Hydration Serum 50ml",
+      "confidence": 0.162,
+      "lift": 2.7,
+      "co_orders": 706
+    }
+  }
+}
